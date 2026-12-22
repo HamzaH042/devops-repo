@@ -127,3 +127,158 @@ Not covered in this section.
 ## **What I Learned**
 
 Ports direct data to the correct application, while protocols define how devices communicate. TCP provides reliable data delivery, whereas UDP is faster but does not guarantee delivery. The main difference is that TCP prioritises reliability and UDP prioritises speed.
+
+**9. The 7-layers of the OSI Model**
+
+## **Key Concepts**
+
+- **OSI Model:** A standard framework that explains how devices communicate over a network. It has 7 layers.
+- **Why it's important:** Makes network communication easier to understand, manage and troubleshoot.
+
+**The 7 Layers (Top to Bottom):**
+
+1. **Application (Layer 7):** Provides network services to applications. Examples: HTTP, FTP, SMTP.
+2. **Presentation (Layer 6):** Translates data into readable formats and handles encryption. Examples: SSL/TLS, JPEG.
+3. **Session (Layer 5):** Starts, manages and ends communication sessions.
+4. **Transport (Layer 4):** Handles end-to-end data delivery. Uses TCP and UDP.
+5. **Network (Layer 3):** Handles IP addresses, packets and routing. Uses routers.
+6. **Data Link (Layer 2):** Transfers data between directly connected devices using MAC addresses and frames. Uses switches.
+7. **Physical (Layer 1):** Transmits raw bits through cables, fibre and Wi-Fi signals.
+
+## **Commands**
+
+Not covered in this section.
+
+## **Examples**
+
+- **Layer 7:** Opening a website using HTTP.
+- **Layer 4:** TCP ensures data arrives reliably.
+- **Layer 3:** A router directs data to the correct destination.
+- **Layer 2:** A switch forwards data using MAC addresses.
+- **Layer 1:** Ethernet cables carry data between devices.
+
+## **What I Learned**
+
+The OSI model has 7 layers that explain how data travels across a network. Each layer has a different responsibility, from physical connections at Layer 1 to applications at Layer 7.
+
+**Remember:** Layer 1 = Physical, Layer 2 = Data Link, Layer 3 = Network, Layer 4 = Transport, Layer 5 = Session, Layer 6 = Presentation, Layer 7 = Application.
+
+**10. TCP/IP Model: A Commonly Used Model**
+
+Only 4 layers
+
+Application layer: HTTP, TLS, DNS
+
+ Transport layer: TCP, UDP
+
+Internet layer: IP
+
+Network access layer: Ethernet, Wireless LAN
+
+**11.OSI layers: POV of Sender & Receiver** 
+
+**Key Concepts**
+
+**Sender:** Data travels down the 7 OSI layers before being sent across the network.
+
+**Receiver:** Data travels up the 7 OSI layers to reach the application.
+
+**Encapsulation:** Each layer adds information to the data as it travels down.
+
+**Decapsulation:** Each layer processes and removes information as data travels up.
+
+**Sender (Layer 7 → Layer 1):**
+
+**Application:** Creates the HTTP POST request.
+
+**Presentation:** Formats and serialises data (e.g. JSON).
+
+**Session:** Manages the communication session.
+
+**Transport:** TCP handles delivery. HTTPS uses port 443.
+
+**Network:** Adds source and destination IP addresses.
+
+**Data Link:** Adds source and destination MAC addresses.
+
+**Physical:** Converts data into signals (Wi-Fi, electrical or light).
+
+**Receiver (Layer 1 → Layer 7):**
+
+Receives physical signals and converts them into bits.
+
+Reassembles frames and IP packets.
+
+Processes TCP segments.
+
+Handles session and presentation functions where needed.
+
+Delivers the data to the application.
+
+**Commands**
+
+Not covered in this section.
+
+**Examples**
+
+Sending an HTTP POST request to an HTTPS server:
+
+**Sender:** Data travels down the OSI layers and is transmitted.
+
+**Receiver:** Data travels up the OSI layers and reaches the server application.
+
+**What I Learned**
+
+Data travels down the OSI layers on the sender's side (Layer 7 to 1) and up the layers on the receiver's side (Layer 1 to 7).
+
+**Remember:**
+
+Sender = Down.
+
+Receiver = Up.
+
+Encapsulation = Adding information.
+
+Decapsulation = Processing and removing information.
+
+# **12. Ports & Protocols Recap**
+
+## **Key Concepts**
+
+- **Ports:** Numbered communication endpoints that direct data to the correct application.
+- Port 80 = HTTP.
+- Port 443 = HTTPS.
+- **Protocols:** Rules that determine how devices communicate and transfer data.
+- **TCP (Transmission Control Protocol):**
+- Connection-oriented (establishes a connection first).
+- Reliable data delivery.
+- Ensures data arrives in the correct order.
+- Resends lost data.
+- Used for web browsing, emails and file transfers.
+- **UDP (User Datagram Protocol):**
+- Connectionless (no connection setup required).
+- Faster but less reliable than TCP.
+- Does not guarantee data delivery.
+- Used for video streaming, online gaming and DNS.
+
+## **Commands**
+
+Not covered in this section.
+
+## **Examples**
+
+| TCP | UDP |
+| --- | --- |
+| Web browsing | Video streaming |
+| Emails | Online gaming |
+| File transfers | DNS queries |
+| Reliable delivery | Faster delivery |
+
+## **What I Learned**
+
+Ports direct data to the correct application, while protocols define how devices communicate.
+
+- **TCP = Reliability over speed.**
+- **UDP = Speed over reliability.**
+
+The main difference is that TCP establishes a connection and ensures reliable delivery, whereas UDP sends data without establishing a connection or guaranteeing delivery.
