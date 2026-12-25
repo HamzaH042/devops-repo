@@ -282,3 +282,187 @@ Ports direct data to the correct application, while protocols define how devices
 - **UDP = Speed over reliability.**
 
 The main difference is that TCP establishes a connection and ensures reliable delivery, whereas UDP sends data without establishing a connection or guaranteeing delivery.
+
+**14. What is DNS (Domain Name System)?**
+
+Domain name system
+
+Translates domain names to Ip addresses 
+
+It simplifies navigation on the internet 
+
+Allows us to keep track of websites by name instead of an Ip address
+
+**15. DNS Components: Nameservers & Zone Files.**
+
+**Key Concepts**
+
+- **Nameservers:** Servers that store DNS settings and respond to queries about domain names.
+- **Authoritative Nameservers:** Store the actual DNS records and provide the final answer, such as a domain's IP address.
+- **Recursive Nameservers:** Find the answer by querying other nameservers. They can cache results to speed up future queries.
+- **Zone Files:** Files stored on authoritative nameservers containing DNS records and information about a domain.
+
+## **Commands**
+
+`dig NS google.com` - Finds the nameservers for a domain.
+
+`dig +short NS google.com` - Displays the nameservers in a shorter format.
+
+## **Examples**
+
+Finding Google's nameservers:
+
+```
+dig +short NS google.com
+```
+
+This returns the nameservers responsible for Google's domain.
+
+## **What I Learned**
+
+DNS uses nameservers to find information about domain names.
+
+- **Authoritative = Stores the actual DNS records.**
+- **Recursive = Finds answers by querying other nameservers.**
+- **Zone files = Store DNS records for a domain.**
+
+**16. DNS Components: Records**
+
+**Key Concepts**
+
+- **Resource Records:** Entries inside a DNS zone file that contain information about a domain.
+- **TTL (Time To Live):** How long a DNS record is cached before it needs refreshing.
+- **Record Types:**
+    - **A:** Maps a domain to an IPv4 address.
+    - **AAAA:** Maps a domain to an IPv6 address.
+    - **CNAME:** Creates an alias that points to another domain name.
+    - **MX:** Specifies which mail server receives emails for a domain. Lower priority numbers are preferred.
+    - **TXT:** Stores text information, commonly used for domain ownership verification.
+
+## **Commands**
+
+Not covered in this section.
+
+## **Examples**
+
+| Record | Purpose |
+| --- | --- |
+| A | Domain → IPv4 |
+| AAAA | Domain → IPv6 |
+| CNAME | Domain alias |
+| MX | Email server |
+| TXT | Domain verification |
+
+## **What I Learned**
+
+DNS records store information about domains and tell devices where to find different services.
+
+- **A = IPv4**
+- **AAAA = IPv6**
+- **CNAME = Alias**
+- **MX = Email**
+- **TXT = Verification**
+- **TTL = How long a record is cached.**
+
+**17. How Does DNS Work?**
+
+**Key Concepts**
+
+**DNS resolution:** Converts domain names (e.g. `google.com`) into IP addresses.
+
+**DNS hierarchy:** DNS is organised into levels:
+
+- **Root servers:** Direct queries to the correct Top-Level Domain (TLD) servers.
+- **TLD servers:** Handle extensions such as `.com`, `.org` and `.net`.
+- **Authoritative nameservers:** Store the definitive DNS records for domains.
+- **Domains and zones:** Contain DNS records, such as IP addresses and mail servers.
+
+**DNS resolution process:**
+
+1. Client checks its local cache and hosts file.
+2. Client queries its configured DNS resolver.
+3. Resolver checks its cache.
+4. If not found, resolver queries root, TLD and authoritative servers in sequence.
+5. Resolver returns the IP address to the client and caches the result.
+6. Browser connects to the web server using that IP address.
+
+**Domain registrar:** Company where you register and purchase a domain.
+
+**DNS hosting provider:** Company that hosts and manages the domain's DNS records.
+
+A registrar and DNS hosting provider can be different companies. If they are, the registrar must be configured with the DNS hosting provider's nameservers.
+
+**Commands**
+
+No commands covered in this video.
+
+**Examples**
+
+Resolving `google.com`:
+
+Browser
+  ↓
+DNS Resolver
+  ↓
+Root Server
+  ↓
+.com TLD Server
+  ↓
+Google Authoritative Nameserver
+  ↓
+IP address returned
+  ↓
+Browser connects to Google
+
+**What I Learned**
+
+DNS works through a hierarchy of servers rather than one server holding all domain information. The resolver follows the hierarchy to find the correct IP address. A domain registrar manages domain registration, while a DNS hosting provider manages its DNS records.
+
+**18. Network Debugging Tools: 'nslookup' and 'dig'**
+
+**Key Concepts**
+
+`nslookup`**:** Basic tool for querying DNS records and finding a domain's IP address.
+
+`dig`**:** More flexible and detailed DNS query tool, useful for troubleshooting.
+
+**Non-authoritative answer:** A response provided by a DNS cache or resolver rather than directly by the domain's authoritative nameserver.
+
+**DNS port:** Port `53` is used for DNS queries.
+
+`dig` **output:**
+
+- **Question section:** Shows the DNS query made.
+- **Answer section:** Shows the results, such as IP addresses.
+- **Query time:** Shows how long the query took.
+
+**Commands**
+
+`nslookup google.com` - Finds DNS information and IP addresses for a domain.
+
+`dig google.com` - Performs a detailed DNS query.
+
+`dig +short google.com` - Displays a shorter result, usually just the IP addresses.
+
+`dig +short NS google.com` - Displays the domain's nameservers.
+
+**Examples**
+
+nslookup youtube.com
+dig youtube.com
+dig +short youtube.com
+dig +short NS youtube.com
+
+**What I Learned**
+
+`nslookup` and `dig` help diagnose DNS issues by checking domain records and resolving domain names into IP addresses. `nslookup` is simpler, while `dig` provides more detailed information for troubleshooting.
+
+**19. /etc/hosts File**
+
+Maps domain names to Ip addresses 
+
+allows you to override certain domains by providing alt Ip addresses
+
+Format: IP_address domain_name
+
+example: 127.0.0.1 example.com
