@@ -466,3 +466,41 @@ allows you to override certain domains by providing alt Ip addresses
 Format: IP_address domain_name
 
 example: 127.0.0.1 example.com
+
+**21. Static vs. Dynamic Routing**
+
+**Key Concepts**
+
+**Static routing:** Routes are manually configured by network administrators and remain fixed until manually changed.
+
+**Dynamic routing:** Routers automatically learn and update routes using routing protocols.
+
+**Static routing:**
+
+- Simple to configure.
+- Suitable for small, stable networks.
+- Does not automatically adapt to network changes or failures.
+- Becomes difficult to manage in large networks.
+
+**Dynamic routing:**
+
+- Automatically adapts to network changes.
+- Suitable for large, complex networks.
+- Uses protocols such as OSPF and BGP.
+- Reduces the need for manual route updates.
+
+**Main difference:** Static routing requires manual updates; dynamic routing adjusts routes automatically.
+
+**Commands**
+
+No commands covered in this video.
+
+**Examples**
+
+**Static routing:** An administrator manually configures a fixed route from a home network to an office server.
+
+**Dynamic routing:** A corporate network uses OSPF to update routes automatically when a connection fails.
+
+**What I Learned**
+
+Static routing uses manually configured, fixed paths, making it useful for small networks. Dynamic routing uses protocols to automatically discover and update routes, making it better suited to larger networks that frequently change.
