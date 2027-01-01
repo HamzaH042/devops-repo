@@ -504,3 +504,138 @@ No commands covered in this video.
 **What I Learned**
 
 Static routing uses manually configured, fixed paths, making it useful for small networks. Dynamic routing uses protocols to automatically discover and update routes, making it better suited to larger networks that frequently change.
+**22. Common Routing Protocols**
+
+**Key Concepts**
+
+**Routing protocols:** Allow routers to automatically exchange routing information and determine the best paths for data.
+
+They improve network efficiency, reduce congestion and provide alternative routes if connections fail.
+
+**OSPF (Open Shortest Path First):**
+
+- Used mainly within an organisation's network.
+- Uses link-state information to calculate the best routes based on network links and their costs.
+- Has fast convergence, meaning it quickly recalculates routes when network changes occur.
+
+**BGP (Border Gateway Protocol):**
+
+- Used to route data between different autonomous systems (large networks managed by organisations).
+- Uses path-vector information to determine routes.
+- Allows administrators to control traffic flow using routing policies.
+
+**Commands**
+
+No commands covered in this video.
+
+**Examples**
+
+**OSPF:** A company network automatically finds an alternative route when a connection fails.
+
+**BGP:** Routes traffic between large networks operated by different organisations across the internet.
+
+**What I Learned**
+
+Routing protocols automate route selection and updates. OSPF is mainly used within organisations to find efficient paths, while BGP handles routing between large independent networks and gives administrators greater control over traffic.
+
+**23. Subnetting & CIDR**
+
+Dividing a large network into smaller networks 
+
+CIDR = classless inter-domain routing 
+
+its format is ip_address/prefix_length
+
+Example : 192.168.1.0/24
+
+**24. Binary: Yep 1s and 0s**
+
+To convert binary to decimals we understand that each 0 or 1 represents something depending on the place its at. 
+
+For example: 101010. We start from the right hand side. So 2^0 is 1. 
+
+Then as on the right hand side its a 0 we do 1x0 which = 0.
+
+ 2^1 =2 x 1 =2.
+
+ 2^2 = 4x0=0.
+
+ 2^3=8x1=8.
+
+ 2^4=16x0=0.
+
+ 2^5=32x1=32.
+
+ we then add everything up which give us 42
+
+To convert ip addresses to binary we divide by 2 until we reach 0. We need to remember the remainders.
+
+168 = 168/2=84 remainder 0
+
+84/2=42 remainder 0
+
+42/2=21 remainder 0
+
+21/2=10 remainder 1
+
+10/2=5 remainder 0
+
+5/2=2 remainder 1
+
+2/2=1 remainder 0
+
+1/2=0 remainder 1
+
+we then read it in reverse so it = 10101000
+
+**25. Calculating Subnets**
+
+Subnet masks are used to divide an ip into network and host portions
+
+help routers determine which part is network address and which part is host 
+
+# **Calculating Subnets**
+
+## **Key Concepts**
+
+- **Subnetting:** Dividing a large network into smaller subnetworks to manage IP addresses more efficiently.
+- **Subnet mask:** Identifies which part of an IP address belongs to the network and which part belongs to the host.
+- **Network portion:** Identifies the network.
+- **Host portion:** Identifies individual devices within the network.
+- **CIDR notation:** Represents the number of network bits using a slash (e.g. `/24`).
+- `/24`**:** Means 24 bits are used for the network and 8 bits for hosts.
+- When calculating a subnet, determine:
+    - Network address.
+    - Broadcast address.
+    - Usable IP address range.
+
+## **Commands**
+
+No commands covered in this video.
+
+## **Examples**
+
+**Subnet mask:**
+
+```
+255.255.255.0 = /24
+
+Network bits: 24
+Host bits:     8
+```
+
+**Subnet example:**
+
+```
+192.168.1.0/26
+```
+
+You need to calculate:
+
+- **Network address =**192.168.1.0
+- **Broadcast address =** 192.168.1.63 (the last number in the block)
+- **Usable host IP range =** 192.168.1.1 to 192.168.1.62 (62 hosts)
+
+## **What I Learned**
+
+Subnetting divides networks into smaller sections. Subnet masks identify the network and host portions of an IP address. CIDR notation, such as `/24` or `/26`, indicates how many bits are used for the network. Calculating subnets helps determine network addresses, broadcast addresses and usable host ranges.
